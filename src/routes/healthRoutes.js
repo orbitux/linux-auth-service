@@ -1,13 +1,8 @@
 import express from 'express'
+import { getHealth } from '../controllers/healthController.js'
 
 const router = express.Router()
 
-router.get('/health', (req, res) => {
-    res.json({
-        success: true,
-        message: 'Linux Auth Service',
-        status: "healthy"
-    })
-})
+router.get('/health', getHealth)
 
 export default router
