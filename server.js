@@ -1,26 +1,8 @@
 import express from 'express'
+import app from './src/app.js';
 
-//create express app
-const app = express()
+const PORT = process.env.PORT || 4000
 
-const PORT = 4000
-
-// route
-app.get('/', (req, res) => {
-    // send a JSON message to client
-    res.json({
-        success: true,
-        message: "Linux Auth Service is running!"
-    })
-})
-
-app.get('/api/health', (req, res) => {
-    res.json({
-        success: true,
-        service: "Linux Auth Service",
-        status: "healthy"
-    })
-})
 
 // running server
 app.listen(PORT, () => {
