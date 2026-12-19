@@ -4,8 +4,9 @@ import healthRoutes from './routes/healthRoutes.js'
 import systemRoutes from './routes/systemRoutes.js'
 import loggerMiddleware from './middleware/loggerMiddleware.js'
 import authRoutes from './routes/authRoutes.js'
+import helmet from 'helmet'
 const app = express()
-
+app.use(helmet())
 app.use(express.json())
 app.use(cookieParser())
 app.use(loggerMiddleware)
