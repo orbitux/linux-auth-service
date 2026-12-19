@@ -25,4 +25,5 @@ app.get('/', (req, res) => {
 app.use('/api', healthRoutes)
 app.use('/system', systemRoutes)
 app.use('/api/auth', authRoutes)
+app.use('/api/system', systemRoutes)
 export default app
