@@ -90,3 +90,17 @@ export const getMeController = async (req, res) => {
         })
     }
 }
+
+export const logoutController = async (req, res) => {
+    res.clearCookie('accessToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/'
+    })
+
+    return res.status(200).json({
+        success: true,
+        message: 'Logout successful'
+    })
+}
