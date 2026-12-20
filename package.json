@@ -1,12 +1,21 @@
 {
   "name": "linux-auth-service",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A Node.js authentication API with Linux system monitoring",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "nodejs",
+    "express",
+    "authentication",
+    "jwt",
+    "postgresql",
+    "linux",
+    "system-monitoring"
+  ],
   "type": "module",
   "dependencies": {
     "bcrypt": "^6.0.0",
