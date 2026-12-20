@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import os from 'node:os'
+import formatBytes from '../utils/formatBytes.js'
 export const getMemoryInfo = () => {
     const totalMemory = os.totalmem()
     const freeMemory = os.freemem()
@@ -11,6 +12,10 @@ export const getMemoryInfo = () => {
         total: totalMemory,
         free: freeMemory,
         used: usedMemory,
+
+        totalReadable: formatBytes(totalMemory),
+        freeReadable: formatBytes(freeMemory),
+        usedReadable: formatBytes(usedMemory),
         usagePercentage: Number((usedMemory / totalMemory) * 100).toFixed(2)
     }
 }
@@ -46,6 +51,9 @@ export const getDiskInfo = async () => {
         total,
         used,
         available,
+        totalReadable: formatBytes(total),
+        freeReadable: formatBytes(used),
+        usedReadable: formatBytes(available),
         usagePercentage: Number((used / total) * 100).toFixed(2),
         mountPoint: values[5]
     }

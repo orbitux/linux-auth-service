@@ -1,6 +1,5 @@
 import express from 'express'
 import cookieParser from 'cookie-parser'
-import healthRoutes from './routes/healthRoutes.js'
 import systemRoutes from './routes/systemRoutes.js'
 import loggerMiddleware from './middleware/loggerMiddleware.js'
 import authRoutes from './routes/authRoutes.js'
@@ -22,7 +21,6 @@ app.get('/', (req, res) => {
     })
 })
 
-app.use('/api', healthRoutes)
 app.use('/system', systemRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/system', systemRoutes)
