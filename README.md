@@ -133,7 +133,6 @@ The server runs on port `4000` by default.
 
 | Method | Endpoint | Description | Authentication |
 |---|---|---|---|
-| GET | `/api/health` | Health check | No |
 | POST | `/api/auth/register` | Register a user | No |
 | POST | `/api/auth/login` | Login | No |
 | POST | `/api/auth/logout` | Logout | No |
